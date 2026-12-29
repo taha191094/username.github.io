@@ -14,6 +14,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
       - uses: android-actions/setup-android@v3
       - name: Install Android SDK
         run: yes | sdkmanager --licenses >/dev/null
@@ -22,9 +25,7 @@ jobs:
           mkdir -p app/src/main/assets
           curl -L --fail --retry 3 "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task" -o app/src/main/assets/pose_landmarker_lite.task
       - name: Build APK
-        run: |
-          gradle --version
-          gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: pushup-counter-apk
